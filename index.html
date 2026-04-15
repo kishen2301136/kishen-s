@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #4facfe;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            display: none;
+        }
+
+        .success {
+            color: green;
+            font-size: 16px;
+            display: none;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📚 Library Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <p class="error" id="errorMsg">Invalid username or password</p>
+    <p class="success" id="successMsg">Login Successful 🎉</p>
+
+    <div class="footer">
+        Library Management System
+    </div>
+</div>
+
+<script>
+    function login() {
+        let username = document.getElementById("username").value;
+        let password = document.getElementById("password").value;
+
+        let errorMsg = document.getElementById("errorMsg");
+        let successMsg = document.getElementById("successMsg");
+
+        // Demo credentials
+        let validUser = "admin";
+        let validPass = "1234";
+
+        if (username === validUser && password === validPass) {
+            errorMsg.style.display = "none";
+            successMsg.style.display = "block";
+
+            // Redirect after 2 seconds (optional)
+            setTimeout(() => {
+                alert("Welcome to Library Dashboard!");
+            }, 1000);
+
+        } else {
+            successMsg.style.display = "none";
+            errorMsg.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
